@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Basma Plastic</title>
+
+  <!-- Custom 3D Basma Plastic Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3ClinearGradient id='gloss' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.45'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='92' height='92' rx='24' fill='url(%23bg)'/%3E%3Cpath d='M16 14 H84 Q92 14 92 22 V42 Q50 56 8 42 V22 Q8 14 16 14 Z' fill='url(%23gloss)'/%3E%3Cpath d='M33 24 H56 C69 24 75 31 75 39 C75 45 71 49 65 51 C73 53 77 59 77 66 C77 75 69 81 55 81 H33 Z M45 35 V46 H55 C60 46 63 44 63 40.5 C63 37 60 35 55 35 Z M45 56 V70 H56 C62 70 65 67.5 65 63 C65 58.5 62 56 56 56 Z' fill='%23ffffff'/%3E%3Cpath d='M25 68 C38 56 56 82 76 58' fill='none' stroke='%2322d3ee' stroke-width='5' stroke-linecap='round' opacity='0.9'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Inter, Plus Jakarta Sans & Great Vibes (Signature) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Export Libraries (Offline-graceful fallback to print) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 45%, #ecfeff 100%);
+      --card-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-grad);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .signature-font {
+      font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+      color: #1e3a8a;
+      transform: rotate(-6deg);
+      display: inline-block;
+      line-height: 1;
+      text-shadow: 0 1px 1px rgba(30, 58, 138, 0.15);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px 48px 14px;
+    }
+
+    /* Clean 3D Card */
+    .card-3d {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-body {
+      padding: 18px 16px 20px 16px;
+    }
+
+    /* Form Controls - Strict Mobile Usability */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .field-input:focus {
+      background: #ffffff;
+      border-color: #6366f1;
+    }
+
+    /* 3D Buttons */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      text-align: center;
+    }
+
+    .btn-3d:active {
+      transform: translateY(2px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 4px 0 #047857, 0 8px 16px -6px rgba(5, 150, 105, 0.5);
+    }
+    .btn-rose {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      box-shadow: 0 4px 0 #be123c, 0 8px 16px -6px rgba(225, 29, 72, 0.5);
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #9333ea, #7e22ce);
+      box-shadow: 0 4px 0 #6b21a8, 0 8px 16px -6px rgba(126, 34, 206, 0.5);
+    }
+    .btn-indigo {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      box-shadow: 0 4px 0 #3730a3, 0 8px 16px -6px rgba(79, 70, 229, 0.5);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 0 #b45309, 0 8px 16px -6px rgba(217, 119, 6, 0.5);
+    }
+    .btn-slate {
+      background: linear-gradient(135deg, #334155, #0f172a);
+      box-shadow: 0 4px 0 #020617, 0 8px 16px -6px rgba(15, 23, 42, 0.4);
+    }
+
+    /* Scrollable Top Pill Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 12px 2px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pill {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.1);
+      transition: all 0.2s;
+    }
+
+    .tab-pill.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.45);
+    }
+
+    /* KPI Grid */
+    .kpi-card {
+      border-radius: 18px;
+      padding: 14px;
+      color: #ffffff;
+      box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Receipt Watermark Container */
+    .receipt-paper {
+      position: relative;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 16px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    .receipt-watermark-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68%;
+      max-width: 260px;
+      max-height: 260px;
+      object-fit: contain;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .receipt-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Toast Notification */
+    #toastBox {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      z-index: 100;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.5);
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+    #toastBox.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.45);
+    }
+
+    .modal-scroll {
+      overflow-y: auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toastBox">Saved</div>
+
+  <div class="app-container">
+
+    <!-- HEADER HERO -->
+    <header class="card-3d" style="background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 52%, #7c3aed 100%); color: #ffffff;">
+      <div style="padding: 18px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <!-- 3D Basma Plastic SVG Logo -->
+          <div style="width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0; box-shadow: 0 8px 18px -4px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.4);">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%; display: block;" aria-label="Basma Plastic Logo">
+              <defs>
+                <linearGradient id="bpLogoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#06b6d4"/>
+                  <stop offset="50%" stop-color="#4f46e5"/>
+                  <stop offset="100%" stop-color="#9333ea"/>
+                </linearGradient>
+                <linearGradient id="bpLogoGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="bpWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#67e8f9"/>
+                  <stop offset="100%" stop-color="#fde047"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#bpLogoBg)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+              <path d="M12 10 H88 Q94 10 94 18 V44 Q50 60 6 44 V18 Q6 10 12 10 Z" fill="url(#bpLogoGloss)"/>
+              <path d="M31 22 H55 C68 22 75 29 75 37 C75 43 70 48 64 50 C72 52 77 58 77 65 C77 75 68 82 54 82 H31 Z M44 33 V45 H54 C60 45 63 42.5 63 39 C63 35.5 60 33 54 33 Z M44 55 V70 H55 C61 70 64 67.5 64 62.5 C64 57.5 61 55 55 55 Z" fill="#ffffff"/>
+              <path d="M22 68 C36 53 56 80 78 55" fill="none" stroke="url(#bpWave)" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="77" cy="25" r="5" fill="#fde047" opacity="0.95"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="headerBusinessName" class="font-display" style="margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2;">Basma Plastic</h1>
+            <p id="headerBusinessMobile" style="margin: 4px 0 0 0; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.88);">
+              <i class="fa-solid fa-phone" style="margin-right: 5px;"></i>053 093 1314
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; width: 100%; max-width: 240px;">
+          <div style="width: 100%;">
+            <label for="activeDate" style="display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.8); margin-bottom: 4px;">Selected Date</label>
+            <input id="activeDate" type="date" class="field-input" style="min-height: 42px; padding: 8px 12px; font-size: 13px; border-color: rgba(255,255,255,0.25);" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tabs-bar" aria-label="Main Navigation">
+      <button type="button" class="tab-pill active" data-tab="dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</button>
+      <button type="button" class="tab-pill" data-tab="dailyReport"><i class="fa-solid fa-calendar-day"></i> Daily Report</button>
+      <button type="button" class="tab-pill" data-tab="monthlyReport"><i class="fa-solid fa-calendar-days"></i> Monthly Report</button>
+      <button type="button" class="tab-pill" data-tab="salaryReport"><i class="fa-solid fa-money-check-dollar"></i> Salary Report</button>
+      <button type="button" class="tab-pill" data-tab="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+    </nav>
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <main id="tab-dashboard">
+
+      <!-- 6 KPI SUMMARY CARDS -->
+      <section class="card-3d">
+        <div class="card-body">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; flex-wrap: wrap;">
+            <h2 class="font-display" style="margin: 0; font-size: 15px; font-weight: 800; color: #0f172a;">
+              <i class="fa-solid fa-chart-pie" style="color: #4f46e5; margin-right: 6px;"></i>Balance Summary
+            </h2>
+            <span id="summaryDateBadge" style="font-size: 12px; font-weight: 800; color: #4338ca; background: #e0e7ff; padding: 4px 10px; border-radius: 999px;"></span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-3" style="gap: 12px;">
+            <div class="kpi-card" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+              <span style="font-size: 11px; font-weight: 700; opacity: 0.9;">Prev. Carried Balance</span>
+              <span id="kpiPrev" class="font-display" style="font-size: 16px; font-weight: 800;">SAR 0.00</span>
+            </div>
+            <div class="kpi-card" style="background: linear-gradient(135deg, #10b981, #059669);">
+              <span style="font-size: 11px; font-weight: 700; opacity: 0.9;">(+) Today's Collection</span>
+              <span id="kpiCol" class="font-display" style="font-size: 16px; font-weight: 800;">SAR 0.00</span>
+            </div>
+            <div class="kpi-card" style="background: linear-gradient(135deg, #f43f5e, #e11d48);">
+              <span style="font-size: 11px; font-weight: 700; opacity: 0.9;">(−) Paid to Company</span>
+              <span id="kpiPay" class="font-display" style="font-size: 16px; font-weight: 800;">SAR 0.00</span>
+            </div>
+            <div class="kpi-card" style="background: linear-gradient(135deg, #9333ea, #7e22ce);">
+              <span style="font-size: 11px; font-weight: 700; opacity: 0.9;">(−) Salary Paid</span>
+              <span id="kpiSal" class="font-display" style="font-size: 16px; font-weight: 800;">SAR 0.00</span>
+            </div>
+            <div class="kpi-card" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+              <span style="font-size: 11px; font-weight: 700; opacity: 0.9;">Today's Net Balance</span>
+              <span id="kpiNet" class="font-display" style="font-size: 16px; font-weight: 800;">SAR 0.00</span>
+            </div>
+            <div class="kpi-card" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+              <span style="font-size: 11px; font-weight: 700; color: #fde047;">Closing / Next Day</span>
+              <span id="kpiClosing" class="font-display" style="font-size: 16px; font-weight: 800; color: #fef08a;">SAR 0.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD D: INSTANT RECEIPTS (2x2 Grid) -->
+      <section class="card-3d">
+        <div class="card-body">
+          <h2 class="font-display" style="margin: 0 0 14px 0; font-size: 15px; font-weight: 800; color: #0f172a;">
+            <i class="fa-solid fa-receipt" style="color: #4f46e5; margin-right: 6px;"></i>Instant Receipts
+          </h2>
+          <div class="grid grid-cols-2 lg:grid-cols-4" style="gap: 12px;">
+            <button type="button" class="btn-3d btn-emerald" data-open-receipt="collection">
+              <i class="fa-solid fa-hand-holding-dollar"></i><span>Collection</span>
+            </button>
+            <button type="button" class="btn-3d btn-rose" data-open-receipt="payment">
+              <i class="fa-solid fa-file-invoice-dollar"></i><span>Paid to Co.</span>
+            </button>
+            <button type="button" class="btn-3d btn-purple" data-open-receipt="salary">
+              <i class="fa-solid fa-money-check-dollar"></i><span>Salary Receipt</span>
+            </button>
+            <button type="button" class="btn-3d btn-indigo" data-open-receipt="net">
+              <i class="fa-solid fa-scale-balanced"></i><span>Net Balance</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENTRY FORMS (Separate Cards) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3" style="gap: 20px;">
+
+        <!-- CARD A: Daily Collection Entry -->
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div style="background: linear-gradient(135deg, #10b981, #059669); padding: 14px 16px; color: #fff; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-hand-holding-dollar" style="font-size: 18px;"></i>
+            <div>
+              <h3 class="font-display" style="margin: 0; font-size: 15px; font-weight: 800;">Daily Collection Entry</h3>
+              <p style="margin: 2px 0 0 0; font-size: 11px; opacity: 0.9;">Added to daily balance</p>
+            </div>
+          </div>
+          <form id="collectionForm" class="card-body form-stack">
+            <div class="field-group">
+              <label class="field-label" for="colDate">Date</label>
+              <input id="colDate" type="date" required class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="colPerson">Person Name</label>
+              <select id="colPerson" required class="field-input"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="colAmount">Amount</label>
+              <input id="colAmount" type="number" step="0.01" min="0.01" placeholder="0.00" required class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="colNote">Note (Optional)</label>
+              <input id="colNote" type="text" placeholder="Cash / Mada / Transfer" class="field-input" />
+            </div>
+            <button type="submit" class="btn-3d btn-emerald" style="margin-top: 6px;">
+              <i class="fa-solid fa-plus"></i><span>+ Add Collection</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- CARD B: Paid to Company Entry -->
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div style="background: linear-gradient(135deg, #f43f5e, #e11d48); padding: 14px 16px; color: #fff; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-building" style="font-size: 18px;"></i>
+            <div>
+              <h3 class="font-display" style="margin: 0; font-size: 15px; font-weight: 800;">Paid to Company Entry</h3>
+              <p style="margin: 2px 0 0 0; font-size: 11px; opacity: 0.9;">Deducted from balance</p>
+            </div>
+          </div>
+          <form id="paymentForm" class="card-body form-stack">
+            <div class="field-group">
+              <label class="field-label" for="payDate">Date</label>
+              <input id="payDate" type="date" required class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="payCompany">Company Name</label>
+              <select id="payCompany" required class="field-input"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="payAmount">Amount</label>
+              <input id="payAmount" type="number" step="0.01" min="0.01" placeholder="0.00" required class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="payNote">Note (Optional)</label>
+              <input id="payNote" type="text" placeholder="Invoice / Bill #" class="field-input" />
+            </div>
+            <button type="submit" class="btn-3d btn-rose" style="margin-top: 6px;">
+              <i class="fa-solid fa-plus"></i><span>+ Add Payment</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- CARD C: Salary Payment Entry -->
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div style="background: linear-gradient(135deg, #9333ea, #7e22ce); padding: 14px 16px; color: #fff; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-money-check-dollar" style="font-size: 18px;"></i>
+            <div>
+              <h3 class="font-display" style="margin: 0; font-size: 15px; font-weight: 800;">Salary Payment Entry</h3>
+              <p style="margin: 2px 0 0 0; font-size: 11px; opacity: 0.9;">Deducted from net balance</p>
+            </div>
+          </div>
+          <form id="salaryForm" class="card-body form-stack">
+            <div class="field-group">
+              <label class="field-label" for="salDate">Date</label>
+              <input id="salDate" type="date" required class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="salMonth">Salary Month</label>
+              <input id="salMonth" type="month" required class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="salMember">Salary Member</label>
+              <select id="salMember" required class="field-input"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="salAmount">Amount</label>
+              <input id="salAmount" type="number" step="0.01" min="0.01" placeholder="0.00" required class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="salNote">Note (Optional)</label>
+              <input id="salNote" type="text" placeholder="Full / Advance" class="field-input" />
+            </div>
+            <button type="submit" class="btn-3d btn-purple" style="margin-top: 6px;">
+              <i class="fa-solid fa-plus"></i><span>+ Add Salary</span>
+            </button>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- Spacer -->
+      <div style="height: 20px;"></div>
+
+      <!-- TODAY'S LISTS -->
+      <div class="grid grid-cols-1 lg:grid-cols-3" style="gap: 20px;">
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div class="card-body">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <h3 class="font-display" style="margin: 0; font-size: 14px; font-weight: 800; color: #047857;">Today's Collections</h3>
+              <span id="badgeCol" style="background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">SAR 0.00</span>
+            </div>
+            <div id="listCollections" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </section>
+
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div class="card-body">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <h3 class="font-display" style="margin: 0; font-size: 14px; font-weight: 800; color: #be123c;">Today's Paid to Co.</h3>
+              <span id="badgePay" style="background: #ffe4e6; color: #9f1239; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">SAR 0.00</span>
+            </div>
+            <div id="listPayments" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </section>
+
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div class="card-body">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <h3 class="font-display" style="margin: 0; font-size: 14px; font-weight: 800; color: #6b21a8;">Today's Salary Paid</h3>
+              <span id="badgeSal" style="background: #f3e8ff; color: #6b21a8; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">SAR 0.00</span>
+            </div>
+            <div id="listSalaries" style="display: flex; flex-direction: column; gap: 10px;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 2: DAILY REPORT ==================== -->
+    <main id="tab-dailyReport" style="display: none;">
+      <section class="card-3d">
+        <div class="card-body">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+            <div class="field-group" style="max-width: 240px;">
+              <label class="field-label" for="dailyReportDate">Report Date</label>
+              <input id="dailyReportDate" type="date" class="field-input" />
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 300px;">
+              <button type="button" class="btn-3d btn-amber" id="btnDailyJpg"><i class="fa-solid fa-image"></i> JPG</button>
+              <button type="button" class="btn-3d btn-indigo" id="btnDailyPdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            </div>
+          </div>
+          <div id="dailyReportCapture" class="receipt-paper"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 3: MONTHLY REPORT ==================== -->
+    <main id="tab-monthlyReport" style="display: none;">
+      <section class="card-3d">
+        <div class="card-body">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+            <div class="field-group" style="max-width: 240px;">
+              <label class="field-label" for="monthlyReportMonth">Select Month</label>
+              <input id="monthlyReportMonth" type="month" class="field-input" />
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 300px;">
+              <button type="button" class="btn-3d btn-amber" id="btnMonthlyJpg"><i class="fa-solid fa-image"></i> JPG</button>
+              <button type="button" class="btn-3d btn-indigo" id="btnMonthlyPdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+            </div>
+          </div>
+          <div id="monthlyReportCapture" class="receipt-paper"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 4: SALARY REPORT ==================== -->
+    <main id="tab-salaryReport" style="display: none;">
+      <section class="card-3d">
+        <div class="card-body form-stack">
+          <h2 class="font-display" style="margin: 0; font-size: 16px; font-weight: 800; color: #6b21a8;">
+            <i class="fa-solid fa-money-check-dollar" style="margin-right: 6px;"></i>Salary Report Filter
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3" style="gap: 12px;">
+            <div class="field-group">
+              <label class="field-label" for="salFilterMember">Member</label>
+              <select id="salFilterMember" class="field-input"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="salFilterFrom">From Month</label>
+              <input id="salFilterFrom" type="month" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="salFilterTo">To Month</label>
+              <input id="salFilterTo" type="month" class="field-input" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4" style="gap: 12px;">
+            <button type="button" class="btn-3d btn-slate" data-sal-range="1">1 Month</button>
+            <button type="button" class="btn-3d btn-slate" data-sal-range="3">3 Months</button>
+            <button type="button" class="btn-3d btn-slate" data-sal-range="6">6 Months</button>
+            <button type="button" class="btn-3d btn-purple" data-sal-range="12">1 Year</button>
+          </div>
+
+          <div class="grid grid-cols-2" style="gap: 12px;">
+            <button type="button" class="btn-3d btn-amber" id="btnSalaryJpg"><i class="fa-solid fa-image"></i> Download JPG</button>
+            <button type="button" class="btn-3d btn-indigo" id="btnSalaryPdf"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+          </div>
+
+          <div id="salaryReportCapture" class="receipt-paper" style="margin-top: 8px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 5: SETTINGS ==================== -->
+    <main id="tab-settings" style="display: none;">
+
+      <!-- Business Profile -->
+      <section class="card-3d">
+        <div class="card-body form-stack">
+          <h2 class="font-display" style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a;">
+            <i class="fa-solid fa-store" style="color: #4f46e5; margin-right: 6px;"></i>Business Profile
+          </h2>
+          <div class="field-group">
+            <label class="field-label" for="setBusinessName">Business Name</label>
+            <input id="setBusinessName" type="text" class="field-input" placeholder="Basma Plastic" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="setBusinessMobile">Mobile Number</label>
+            <input id="setBusinessMobile" type="text" class="field-input" placeholder="053 093 1314" />
+          </div>
+          <button type="button" class="btn-3d btn-indigo" id="btnSaveProfile">
+            <i class="fa-solid fa-floppy-disk"></i> Save Business Profile
+          </button>
+        </div>
+      </section>
+
+      <!-- Watermark Photo -->
+      <section class="card-3d">
+        <div class="card-body form-stack">
+          <h2 class="font-display" style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a;">
+            <i class="fa-solid fa-image" style="color: #9333ea; margin-right: 6px;"></i>Receipt Watermark Photo
+          </h2>
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <img id="watermarkPreview" alt="Watermark Preview" style="width: 72px; height: 72px; border-radius: 14px; object-fit: cover; border: 2px solid #e2e8f0; background: #f8fafc;" />
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+              <input id="watermarkInput" type="file" accept="image/*" class="field-input" style="padding: 8px;" />
+              <button type="button" class="btn-3d btn-rose" id="btnRemoveWatermark" style="min-height: 40px; padding: 8px 12px;">Remove Custom Photo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manage Lists -->
+      <div class="grid grid-cols-1 lg:grid-cols-3" style="gap: 20px;">
+        <!-- Persons -->
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div class="card-body form-stack">
+            <h3 class="font-display" style="margin: 0; font-size: 15px; font-weight: 800; color: #047857;">Collection Persons</h3>
+            <div style="display: flex; gap: 8px;">
+              <input id="newPersonName" type="text" class="field-input" placeholder="Add person..." />
+              <button type="button" class="btn-3d btn-emerald" id="btnAddPerson" style="width: auto; min-width: 72px;">Add</button>
+            </div>
+            <div id="settingsPersonsList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </section>
+
+        <!-- Companies -->
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div class="card-body form-stack">
+            <h3 class="font-display" style="margin: 0; font-size: 15px; font-weight: 800; color: #be123c;">Companies</h3>
+            <div style="display: flex; gap: 8px;">
+              <input id="newCompanyName" type="text" class="field-input" placeholder="Add company..." />
+              <button type="button" class="btn-3d btn-rose" id="btnAddCompany" style="width: auto; min-width: 72px;">Add</button>
+            </div>
+            <div id="settingsCompaniesList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </section>
+
+        <!-- Salary Members -->
+        <section class="card-3d" style="margin-bottom: 0;">
+          <div class="card-body form-stack">
+            <h3 class="font-display" style="margin: 0; font-size: 15px; font-weight: 800; color: #6b21a8;">Salary Members</h3>
+            <div style="display: flex; gap: 8px;">
+              <input id="newSalaryMemberName" type="text" class="field-input" placeholder="Add member..." />
+              <button type="button" class="btn-3d btn-purple" id="btnAddSalaryMember" style="width: auto; min-width: 72px;">Add</button>
+            </div>
+            <div id="settingsSalaryMembersList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </section>
+      </div>
+
+      <div style="height: 20px;"></div>
+
+      <!-- Backup / Restore / Reset -->
+      <section class="card-3d">
+        <div class="card-body form-stack">
+          <h2 class="font-display" style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a;">
+            <i class="fa-solid fa-database" style="color: #f59e0b; margin-right: 6px;"></i>Backup, Restore &amp; Reset
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3" style="gap: 12px;">
+            <button type="button" class="btn-3d btn-emerald" id="btnExportJson"><i class="fa-solid fa-download"></i> Export JSON</button>
+            <label class="btn-3d btn-indigo" style="margin: 0;">
+              <i class="fa-solid fa-upload"></i> Import JSON
+              <input id="importJsonInput" type="file" accept=".json,application/json" style="display: none;" />
+            </label>
+            <button type="button" class="btn-3d btn-rose" id="btnOpenReset"><i class="fa-solid fa-trash"></i> Reset All Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div id="receiptModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="padding: 14px 16px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
+        <h3 id="receiptModalTitle" class="font-display" style="margin: 0; font-size: 16px; font-weight: 800;">Receipt</h3>
+        <button type="button" id="btnCloseReceipt" style="width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 18px; cursor: pointer;">&times;</button>
+      </div>
+      <div class="modal-scroll">
+        <div id="printArea">
+          <div id="receiptCaptureArea" class="receipt-paper"></div>
+        </div>
+      </div>
+      <div style="padding: 14px 16px; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <button type="button" class="btn-3d btn-amber" id="btnDownloadReceiptJpg"><i class="fa-solid fa-image"></i> Download JPG</button>
+        <button type="button" class="btn-3d btn-indigo" id="btnDownloadReceiptPdf"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT ENTRY MODAL -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="padding: 14px 16px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;">
+        <h3 class="font-display" style="margin: 0; font-size: 16px; font-weight: 800;">Edit Entry</h3>
+        <button type="button" id="btnCloseEdit" style="width: 36px; height: 36px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 18px; cursor: pointer;">&times;</button>
+      </div>
+      <form id="editForm" class="modal-scroll form-stack">
+        <input type="hidden" id="editType" />
+        <input type="hidden" id="editId" />
+        <div class="field-group">
+          <label class="field-label" for="editDate">Date</label>
+          <input id="editDate" type="date" required class="field-input" />
+        </div>
+        <div class="field-group" id="editMonthWrap" style="display: none;">
+          <label class="field-label" for="editMonth">Salary Month</label>
+          <input id="editMonth" type="month" class="field-input" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="editEntity" id="editEntityLabel">Name</label>
+          <select id="editEntity" required class="field-input"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="editAmount">Amount</label>
+          <input id="editAmount" type="number" step="0.01" min="0.01" required class="field-input" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="editNote">Note</label>
+          <input id="editNote" type="text" class="field-input" />
+        </div>
+        <button type="submit" class="btn-3d btn-indigo"><i class="fa-solid fa-check"></i> Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE / RESET CONFIRM MODAL -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 380px;">
+      <div style="padding: 20px 18px; text-align: center;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #ffe4e6; color: #e11d48; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 12px;">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="confirmTitle" class="font-display" style="margin: 0 0 6px 0; font-size: 17px; font-weight: 800;">Are you sure?</h3>
+        <p id="confirmMessage" style="margin: 0 0 18px 0; font-size: 13px; color: #64748b;">This action cannot be undone.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <button type="button" class="btn-3d btn-slate" id="btnCancelConfirm">Cancel</button>
+          <button type="button" class="btn-3d btn-rose" id="btnOkConfirm">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'basma_plastic_store_v1';
+      const LEGACY_KEYS = ['shemeel_business_store_v2', 'shemeel_business_store_v1', 'shemeel_store_data'];
+
+      const DEFAULT_WATERMARK_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
+        '<circle cx="120" cy="120" r="106" fill="none" stroke="#4f46e5" stroke-width="10" stroke-dasharray="14 8"/>' +
+        '<circle cx="120" cy="120" r="82" fill="#eef2ff" stroke="#312e81" stroke-width="4"/>' +
+        '<text x="120" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="24" fill="#312e81">BASMA</text>' +
+        '<text x="120" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#4f46e5">PLASTIC</text>' +
+        '</svg>'
+      );
+
+      function todayISO() {
+        const d = new Date();
+        const off = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - off * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+
+      function currentMonthISO() {
+        return todayISO().slice(0, 7);
+      }
+
+      function defaultState() {
+        return {
+          businessName: 'Basma Plastic',
+          businessMobile: '053 093 1314',
+          persons: ['Shad', 'Faris', 'Samil'],
+          companies: ['Ozon', 'Mass', 'Maqqin', 'Fatin', 'AGP', 'SUFANA', 'Assas'],
+          salaryMembers: ['Shad', 'Faris', 'Samil'],
+          collections: [],
+          payments: [],
+          salaries: [],
+          watermarkImage: ''
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            return normalizeState(JSON.parse(raw));
+          }
+          for (const key of LEGACY_KEYS) {
+            const legacyRaw = localStorage.getItem(key);
+            if (legacyRaw) {
+              const migrated = normalizeState(JSON.parse(legacyRaw));
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+              return migrated;
+            }
+          }
+        } catch (err) {
+          console.error('Load state error:', err);
+        }
+        return defaultState();
+      }
+
+      function normalizeState(obj) {
+        const base = defaultState();
+        if (!obj || typeof obj !== 'object') return base;
+        let mobile = (typeof obj.businessMobile === 'string' && obj.businessMobile.trim()) ? obj.businessMobile.trim() : base.businessMobile;
+        if (mobile === '+0 53 093 1314') {
+          mobile = '053 093 1314';
+        }
+        return {
+          businessName: (typeof obj.businessName === 'string' && obj.businessName.trim()) ? obj.businessName.trim() : base.businessName,
+          businessMobile: mobile,
+          persons: Array.isArray(obj.persons) && obj.persons.length ? obj.persons : base.persons,
+          companies: Array.isArray(obj.companies) && obj.companies.length ? obj.companies : base.companies,
+          salaryMembers: Array.isArray(obj.salaryMembers) && obj.salaryMembers.length ? obj.salaryMembers : base.salaryMembers,
+          collections: Array.isArray(obj.collections) ? obj.collections : [],
+          payments: Array.isArray(obj.payments) ? obj.payments : [],
+          salaries: Array.isArray(obj.salaries) ? obj.salaries : [],
+          watermarkImage: typeof obj.watermarkImage === 'string' ? obj.watermarkImage : ''
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Storage full! Try a smaller watermark photo.');
+        }
+      }
+
+      let state = loadState();
+      let selectedDate = todayISO();
+      let currentReceiptTitle = 'Receipt';
+      let confirmCallback = null;
+
+      function formatSAR(num) {
+        const v = Number(num) || 0;
+        return 'SAR ' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatDatePretty(iso) {
+        if (!iso) return '';
+        const [y, m, d] = iso.split('-');
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        return `${d} ${months[Number(m) - 1] || m} ${y}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      function uid() {
+        return 'id-' + Date.now() + '-' + Math.floor(Math.random() * 10000);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function getWatermarkSrc() {
+        return state.watermarkImage ? state.watermarkImage : DEFAULT_WATERMARK_SVG;
+      }
+
+      function getBalanceSummary(dateStr) {
+        const prevCol = state.collections.filter(c => c.date < dateStr).reduce((s, c) => s + (Number(c.amount) || 0), 0);
+        const prevPay = state.payments.filter(p => p.date < dateStr).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const prevSal = state.salaries.filter(x => x.date < dateStr).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const previousBalance = prevCol - prevPay - prevSal;
+
+        const dayCollections = state.collections.filter(c => c.date === dateStr);
+        const dayPayments = state.payments.filter(p => p.date === dateStr);
+        const daySalaries = state.salaries.filter(x => x.date === dateStr);
+
+        const todayCol = dayCollections.reduce((s, c) => s + (Number(c.amount) || 0), 0);
+        const todayPay = dayPayments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const todaySal = daySalaries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const todayNet = todayCol - todayPay - todaySal;
+        const closingBalance = previousBalance + todayNet;
+
+        return { previousBalance, todayCol, todayPay, todaySal, todayNet, closingBalance, dayCollections, dayPayments, daySalaries };
+      }
+
+      function applyBranding() {
+        document.title = state.businessName;
+        const nameEl = document.getElementById('headerBusinessName');
+        const mobEl = document.getElementById('headerBusinessMobile');
+        if (nameEl) nameEl.textContent = state.businessName;
+        if (mobEl) mobEl.innerHTML = `<i class="fa-solid fa-phone" style="margin-right: 5px;"></i>${escapeHtml(state.businessMobile)}`;
+
+        const setName = document.getElementById('setBusinessName');
+        const setMob = document.getElementById('setBusinessMobile');
+        if (setName) setName.value = state.businessName;
+        if (setMob) setMob.value = state.businessMobile;
+
+        const wm = document.getElementById('watermarkPreview');
+        if (wm) wm.src = getWatermarkSrc();
+      }
+
+      function populateDropdowns() {
+        const fill = (id, arr, addAll) => {
+          const sel = document.getElementById(id);
+          if (!sel) return;
+          const prev = sel.value;
+          let html = addAll ? '<option value="__ALL__">All Members</option>' : '';
+          html += arr.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+          sel.innerHTML = html;
+          if (prev && (prev === '__ALL__' || arr.includes(prev))) sel.value = prev;
+        };
+        fill('colPerson', state.persons, false);
+        fill('payCompany', state.companies, false);
+        fill('salMember', state.salaryMembers, false);
+        fill('salFilterMember', state.salaryMembers, true);
+      }
+
+      function renderEntryRow(item, type) {
+        const title = type === 'collection' ? item.person : (type === 'payment' ? item.company : item.member);
+        const sub = type === 'salary'
+          ? `Month: ${escapeHtml(item.salaryMonth || '')}${item.note ? ' • ' + escapeHtml(item.note) : ''}`
+          : (item.note ? escapeHtml(item.note) : formatDatePretty(item.date));
+        const color = type === 'collection' ? '#047857' : (type === 'payment' ? '#be123c' : '#6b21a8');
+        const bg = type === 'collection' ? '#ecfdf5' : (type === 'payment' ? '#fff1f2' : '#faf5ff');
+
+        return `
+          <div style="background: ${bg}; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <div style="min-width: 0; flex: 1;">
+              <div style="font-size: 13px; font-weight: 800; color: #0f172a; word-break: break-word;">${escapeHtml(title)}</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${sub}</div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <div style="font-size: 13px; font-weight: 800; color: ${color};">${formatSAR(item.amount)}</div>
+              <div data-html2canvas-ignore="true" style="display: flex; gap: 6px; justify-content: flex-end; margin-top: 4px;">
+                <button type="button" data-action="edit" data-type="${type}" data-id="${item.id}" style="border:none; background:#e0e7ff; color:#3730a3; width:28px; height:28px; border-radius:8px; cursor:pointer;"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" data-action="delete" data-type="${type}" data-id="${item.id}" style="border:none; background:#ffe4e6; color:#be123c; width:28px; height:28px; border-radius:8px; cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDashboard() {
+        const s = getBalanceSummary(selectedDate);
+        document.getElementById('summaryDateBadge').textContent = formatDatePretty(selectedDate);
+        document.getElementById('kpiPrev').textContent = formatSAR(s.previousBalance);
+        document.getElementById('kpiCol').textContent = formatSAR(s.todayCol);
+        document.getElementById('kpiPay').textContent = formatSAR(s.todayPay);
+        document.getElementById('kpiSal').textContent = formatSAR(s.todaySal);
+        document.getElementById('kpiNet').textContent = formatSAR(s.todayNet);
+        document.getElementById('kpiClosing').textContent = formatSAR(s.closingBalance);
+
+        document.getElementById('badgeCol').textContent = formatSAR(s.todayCol);
+        document.getElementById('badgePay').textContent = formatSAR(s.todayPay);
+        document.getElementById('badgeSal').textContent = formatSAR(s.todaySal);
+
+        const empty = '<div style="text-align:center; padding:16px; color:#94a3b8; font-size:13px; font-weight:600;">No entries for this date</div>';
+        document.getElementById('listCollections').innerHTML = s.dayCollections.length ? s.dayCollections.map(x => renderEntryRow(x, 'collection')).join('') : empty;
+        document.getElementById('listPayments').innerHTML = s.dayPayments.length ? s.dayPayments.map(x => renderEntryRow(x, 'payment')).join('') : empty;
+        document.getElementById('listSalaries').innerHTML = s.daySalaries.length ? s.daySalaries.map(x => renderEntryRow(x, 'salary')).join('') : empty;
+      }
+
+      function receiptHeaderHtml(title, dateLabel) {
+        return `
+          <div style="text-align: center; border-bottom: 2px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 14px;">
+            <div style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px;">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; box-shadow: 0 4px 10px -2px rgba(79,70,229,0.35);">
+                <defs>
+                  <linearGradient id="rcBpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#06b6d4"/>
+                    <stop offset="50%" stop-color="#4f46e5"/>
+                    <stop offset="100%" stop-color="#9333ea"/>
+                  </linearGradient>
+                  <linearGradient id="rcBpWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#67e8f9"/>
+                    <stop offset="100%" stop-color="#fde047"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#rcBpBg)"/>
+                <path d="M31 22 H55 C68 22 75 29 75 37 C75 43 70 48 64 50 C72 52 77 58 77 65 C77 75 68 82 54 82 H31 Z M44 33 V45 H54 C60 45 63 42.5 63 39 C63 35.5 60 33 54 33 Z M44 55 V70 H55 C61 70 64 67.5 64 62.5 C64 57.5 61 55 55 55 Z" fill="#ffffff"/>
+                <path d="M22 68 C36 53 56 80 78 55" fill="none" stroke="url(#rcBpWave)" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+              <h2 class="font-display" style="margin: 0; font-size: 20px; font-weight: 800; color: #1e1b4b;">${escapeHtml(state.businessName)}</h2>
+            </div>
+            <p style="margin: 4px 0; font-size: 12px; font-weight: 700; color: #475569;">${escapeHtml(state.businessMobile)}</p>
+            <div style="display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; background: #e0e7ff; color: #3730a3; font-size: 11px; font-weight: 800;">${escapeHtml(title)}</div>
+            <div style="margin-top: 6px; font-size: 11px; color: #64748b; font-weight: 700;">${escapeHtml(dateLabel)}</div>
+          </div>
+        `;
+      }
+
+      function receiptSignatureHtml() {
+        return `
+          <div style="margin-top: 26px; padding-top: 10px; display: flex; justify-content: flex-end;">
+            <div style="text-align: center; min-width: 140px;">
+              <div class="signature-font" style="font-size: 34px; margin-bottom: -6px;">Shemeel</div>
+              <div style="border-top: 1.5px solid #334155; padding-top: 4px; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #475569; letter-spacing: 0.06em;">Authorized Signature</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function wrapReceipt(innerHtml) {
+        return `
+          <img src="${getWatermarkSrc()}" alt="Watermark" class="receipt-watermark-img" />
+          <div class="receipt-content">
+            ${innerHtml}
+            ${receiptSignatureHtml()}
+          </div>
+        `;
+      }
+
+      function buildTableHtml(rows, emptyText) {
+        if (!rows.length) {
+          return `<div style="font-size:12px; color:#94a3b8; padding:6px 0;">${escapeHtml(emptyText)}</div>`;
+        }
+        return rows.map(r => `
+          <div style="display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid #f1f5f9; font-size:12px;">
+            <div style="color:#0f172a; font-weight:700;">${r.left}</div>
+            <div style="color:${r.color || '#0f172a'}; font-weight:800; white-space:nowrap;">${formatSAR(r.amount)}</div>
+          </div>
+        `).join('');
+      }
+
+      function openReceiptModal(type) {
+        const s = getBalanceSummary(selectedDate);
+        const dateLabel = `Date: ${formatDatePretty(selectedDate)}`;
+        let title = 'Receipt';
+        let body = '';
+
+        if (type === 'collection') {
+          title = 'Collection Receipt';
+          body = receiptHeaderHtml(title, dateLabel) +
+            `<h4 style="margin:0 0 6px 0; font-size:12px; font-weight:800; color:#047857;">Collected From</h4>` +
+            buildTableHtml(s.dayCollections.map(c => ({ left: `${escapeHtml(c.person)}${c.note ? ` <span style="color:#64748b;font-weight:500;">(${escapeHtml(c.note)})</span>` : ''}`, amount: c.amount, color: '#047857' })), 'No collections recorded.') +
+            `<div style="margin-top:12px; padding:10px 12px; border-radius:12px; background:#ecfdf5; display:flex; justify-content:space-between; font-size:13px; font-weight:800; color:#065f46;"><span>Total Collection</span><span>${formatSAR(s.todayCol)}</span></div>`;
+        } else if (type === 'payment') {
+          title = 'Paid to Company Receipt';
+          body = receiptHeaderHtml(title, dateLabel) +
+            `<h4 style="margin:0 0 6px 0; font-size:12px; font-weight:800; color:#be123c;">Paid To Company</h4>` +
+            buildTableHtml(s.dayPayments.map(p => ({ left: `${escapeHtml(p.company)}${p.note ? ` <span style="color:#64748b;font-weight:500;">(${escapeHtml(p.note)})</span>` : ''}`, amount: p.amount, color: '#be123c' })), 'No company payments recorded.') +
+            `<div style="margin-top:12px; padding:10px 12px; border-radius:12px; background:#fff1f2; display:flex; justify-content:space-between; font-size:13px; font-weight:800; color:#9f1239;"><span>Total Paid to Company</span><span>${formatSAR(s.todayPay)}</span></div>`;
+        } else if (type === 'salary') {
+          title = 'Salary Receipt';
+          body = receiptHeaderHtml(title, dateLabel) +
+            `<h4 style="margin:0 0 6px 0; font-size:12px; font-weight:800; color:#6b21a8;">Salary Paid To</h4>` +
+            buildTableHtml(s.daySalaries.map(x => ({ left: `${escapeHtml(x.member)} <span style="color:#64748b;font-weight:500;">(${escapeHtml(x.salaryMonth || '')}${x.note ? ' • ' + escapeHtml(x.note) : ''})</span>`, amount: x.amount, color: '#6b21a8' })), 'No salary payments recorded.') +
+            `<div style="margin-top:12px; padding:10px 12px; border-radius:12px; background:#faf5ff; display:flex; justify-content:space-between; font-size:13px; font-weight:800; color:#6b21a8;"><span>Total Salary Paid</span><span>${formatSAR(s.todaySal)}</span></div>`;
+        } else {
+          title = 'Net Balance Statement Receipt';
+          body = receiptHeaderHtml(title, dateLabel) +
+            `<div style="padding:8px 12px; border-radius:10px; background:#fef3c7; color:#92400e; display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:10px;"><span>Previous Carried Balance</span><span>${formatSAR(s.previousBalance)}</span></div>` +
+            `<h4 style="margin:8px 0 4px 0; font-size:12px; font-weight:800; color:#047857;">Collected From (Person Breakdown)</h4>` +
+            buildTableHtml(s.dayCollections.map(c => ({ left: `${escapeHtml(c.person)}${c.note ? ` <span style="color:#64748b;font-weight:500;">(${escapeHtml(c.note)})</span>` : ''}`, amount: c.amount, color: '#047857' })), 'None') +
+            `<h4 style="margin:10px 0 4px 0; font-size:12px; font-weight:800; color:#be123c;">Paid To (Company Breakdown)</h4>` +
+            buildTableHtml(s.dayPayments.map(p => ({ left: `${escapeHtml(p.company)}${p.note ? ` <span style="color:#64748b;font-weight:500;">(${escapeHtml(p.note)})</span>` : ''}`, amount: p.amount, color: '#be123c' })), 'None') +
+            `<h4 style="margin:10px 0 4px 0; font-size:12px; font-weight:800; color:#6b21a8;">Salary Paid To (Member Breakdown)</h4>` +
+            buildTableHtml(s.daySalaries.map(x => ({ left: `${escapeHtml(x.member)} <span style="color:#64748b;font-weight:500;">(${escapeHtml(x.salaryMonth || '')})</span>`, amount: x.amount, color: '#6b21a8' })), 'None') +
+            `<div style="margin-top:12px; display:flex; flex-direction:column; gap:6px; font-size:12px; font-weight:800;">
+              <div style="padding:8px 12px; border-radius:10px; background:#d1fae5; color:#065f46; display:flex; justify-content:space-between;"><span>(+) Today's Total Collection</span><span>${formatSAR(s.todayCol)}</span></div>
+              <div style="padding:8px 12px; border-radius:10px; background:#ffe4e6; color:#9f1239; display:flex; justify-content:space-between;"><span>(−) Today's Paid to Company</span><span>${formatSAR(s.todayPay)}</span></div>
+              <div style="padding:8px 12px; border-radius:10px; background:#f3e8ff; color:#6b21a8; display:flex; justify-content:space-between;"><span>(−) Today's Salary Paid</span><span>${formatSAR(s.todaySal)}</span></div>
+              <div style="padding:8px 12px; border-radius:10px; background:#dbeafe; color:#1e40af; display:flex; justify-content:space-between;"><span>Today's Net Balance</span><span>${formatSAR(s.todayNet)}</span></div>
+              <div style="padding:10px 12px; border-radius:10px; background:#0f172a; color:#fef08a; display:flex; justify-content:space-between; font-size:13px;"><span>CLOSING / NEXT DAY BALANCE</span><span>${formatSAR(s.closingBalance)}</span></div>
+            </div>`;
+        }
+
+        currentReceiptTitle = `${state.businessName.replace(/\s+/g, '_')}_${type}_${selectedDate}`;
+        document.getElementById('receiptModalTitle').textContent = title;
+        document.getElementById('receiptCaptureArea').innerHTML = wrapReceipt(body);
+        document.getElementById('receiptModal').classList.add('open');
+      }
+
+      function renderDailyReport() {
+        const d = document.getElementById('dailyReportDate').value || selectedDate;
+        const s = getBalanceSummary(d);
+        const body = receiptHeaderHtml('Daily Report', `Date: ${formatDatePretty(d)}`) +
+          `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; font-size:12px; font-weight:800;">
+            <div style="background:#fef3c7; color:#92400e; padding:8px; border-radius:10px;">Prev: ${formatSAR(s.previousBalance)}</div>
+            <div style="background:#d1fae5; color:#065f46; padding:8px; border-radius:10px;">Col: ${formatSAR(s.todayCol)}</div>
+            <div style="background:#ffe4e6; color:#9f1239; padding:8px; border-radius:10px;">Paid: ${formatSAR(s.todayPay)}</div>
+            <div style="background:#f3e8ff; color:#6b21a8; padding:8px; border-radius:10px;">Salary: ${formatSAR(s.todaySal)}</div>
+            <div style="background:#dbeafe; color:#1e40af; padding:8px; border-radius:10px;">Net: ${formatSAR(s.todayNet)}</div>
+            <div style="background:#0f172a; color:#fef08a; padding:8px; border-radius:10px;">Closing: ${formatSAR(s.closingBalance)}</div>
+          </div>` +
+          `<h4 style="margin:10px 0 6px 0; font-size:12px; font-weight:800; color:#047857;">Collections</h4>` +
+          `<div style="display:flex; flex-direction:column; gap:6px;">${s.dayCollections.length ? s.dayCollections.map(x => renderEntryRow(x, 'collection')).join('') : '<div style="font-size:12px;color:#94a3b8;">None</div>'}</div>` +
+          `<h4 style="margin:12px 0 6px 0; font-size:12px; font-weight:800; color:#be123c;">Paid to Company</h4>` +
+          `<div style="display:flex; flex-direction:column; gap:6px;">${s.dayPayments.length ? s.dayPayments.map(x => renderEntryRow(x, 'payment')).join('') : '<div style="font-size:12px;color:#94a3b8;">None</div>'}</div>` +
+          `<h4 style="margin:12px 0 6px 0; font-size:12px; font-weight:800; color:#6b21a8;">Salary Paid</h4>` +
+          `<div style="display:flex; flex-direction:column; gap:6px;">${s.daySalaries.length ? s.daySalaries.map(x => renderEntryRow(x, 'salary')).join('') : '<div style="font-size:12px;color:#94a3b8;">None</div>'}</div>`;
+
+        document.getElementById('dailyReportCapture').innerHTML = wrapReceipt(body);
+      }
+
+      function renderMonthlyReport() {
+        const month = document.getElementById('monthlyReportMonth').value || currentMonthISO();
+        const [y, m] = month.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        let totCol = 0, totPay = 0, totSal = 0, rowsHtml = '';
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dStr = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const s = getBalanceSummary(dStr);
+          if (s.todayCol === 0 && s.todayPay === 0 && s.todaySal === 0) continue;
+          totCol += s.todayCol; totPay += s.todayPay; totSal += s.todaySal;
+          rowsHtml += `
+            <tr>
+              <td style="padding:6px; border-bottom:1px solid #e2e8f0; white-space:nowrap;">${day}</td>
+              <td style="padding:6px; border-bottom:1px solid #e2e8f0; text-align:right; color:#047857;">${s.todayCol.toFixed(2)}</td>
+              <td style="padding:6px; border-bottom:1px solid #e2e8f0; text-align:right; color:#be123c;">${s.todayPay.toFixed(2)}</td>
+              <td style="padding:6px; border-bottom:1px solid #e2e8f0; text-align:right; color:#6b21a8;">${s.todaySal.toFixed(2)}</td>
+              <td style="padding:6px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:800;">${s.closingBalance.toFixed(2)}</td>
+            </tr>
+          `;
+        }
+
+        const body = receiptHeaderHtml('Monthly Report', `Month: ${month}`) +
+          `<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; font-size:12px; font-weight:800;">
+            <div style="background:#d1fae5; color:#065f46; padding:8px; border-radius:10px;">Col: ${formatSAR(totCol)}</div>
+            <div style="background:#ffe4e6; color:#9f1239; padding:8px; border-radius:10px;">Paid: ${formatSAR(totPay)}</div>
+            <div style="background:#f3e8ff; color:#6b21a8; padding:8px; border-radius:10px;">Salary: ${formatSAR(totSal)}</div>
+            <div style="background:#dbeafe; color:#1e40af; padding:8px; border-radius:10px;">Net: ${formatSAR(totCol - totPay - totSal)}</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="padding:6px; text-align:left;">Day</th>
+                  <th style="padding:6px; text-align:right;">Col</th>
+                  <th style="padding:6px; text-align:right;">Paid</th>
+                  <th style="padding:6px; text-align:right;">Sal</th>
+                  <th style="padding:6px; text-align:right;">Closing</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml || '<tr><td colspan="5" style="text-align:center; padding:12px; color:#94a3b8;">No transactions this month</td></tr>'}</tbody>
+            </table>
+          </div>`;
+
+        document.getElementById('monthlyReportCapture').innerHTML = wrapReceipt(body);
+      }
+
+      function renderSalaryReport() {
+        const member = document.getElementById('salFilterMember').value || '__ALL__';
+        const fromM = document.getElementById('salFilterFrom').value || currentMonthISO();
+        const toM = document.getElementById('salFilterTo').value || currentMonthISO();
+
+        const filtered = state.salaries.filter(x => {
+          const sm = x.salaryMonth || (x.date || '').slice(0, 7);
+          const matchMember = member === '__ALL__' || x.member === member;
+          return matchMember && sm >= fromM && sm <= toM;
+        });
+
+        const byMember = {};
+        let grandTotal = 0;
+        filtered.forEach(x => {
+          byMember[x.member] = (byMember[x.member] || 0) + (Number(x.amount) || 0);
+          grandTotal += (Number(x.amount) || 0);
+        });
+
+        const summaryRows = Object.keys(byMember).map(m => ({ left: escapeHtml(m), amount: byMember[m], color: '#6b21a8' }));
+        const detailRows = filtered.map(x => ({
+          left: `${escapeHtml(x.member)} <span style="color:#64748b;font-weight:500;">(${escapeHtml(x.salaryMonth)} • ${formatDatePretty(x.date)})</span>`,
+          amount: x.amount,
+          color: '#6b21a8'
+        }));
+
+        const body = receiptHeaderHtml('Salary Statement Report', `Member: ${member === '__ALL__' ? 'All Members' : member} | ${fromM} to ${toM}`) +
+          `<div style="padding:10px 12px; border-radius:12px; background:#f3e8ff; color:#6b21a8; display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-bottom:12px;"><span>Grand Total Salary</span><span>${formatSAR(grandTotal)}</span></div>` +
+          `<h4 style="margin:6px 0 4px 0; font-size:12px; font-weight:800; color:#475569;">Member-Wise Total</h4>` +
+          buildTableHtml(summaryRows, 'No salary records in this range.') +
+          `<h4 style="margin:12px 0 4px 0; font-size:12px; font-weight:800; color:#475569;">Itemized Salary Payments</h4>` +
+          buildTableHtml(detailRows, 'No payments found.');
+
+        document.getElementById('salaryReportCapture').innerHTML = wrapReceipt(body);
+      }
+
+      function renderSettingsLists() {
+        const renderGroup = (elId, arr, listKey) => {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          el.innerHTML = arr.map((name, idx) => `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 10px;">
+              <span style="font-size:13px; font-weight:700; color:#0f172a;">${escapeHtml(name)}</span>
+              <button type="button" data-remove-list="${listKey}" data-remove-idx="${idx}" style="border:none; background:#ffe4e6; color:#be123c; width:28px; height:28px; border-radius:8px; cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          `).join('');
+        };
+        renderGroup('settingsPersonsList', state.persons, 'persons');
+        renderGroup('settingsCompaniesList', state.companies, 'companies');
+        renderGroup('settingsSalaryMembersList', state.salaryMembers, 'salaryMembers');
+      }
+
+      function refreshAll() {
+        applyBranding();
+        populateDropdowns();
+        renderDashboard();
+        renderDailyReport();
+        renderMonthlyReport();
+        renderSalaryReport();
+        renderSettingsLists();
+      }
+
+      async function exportElement(elementId, format, filename) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        try {
+          if (typeof window.html2canvas === 'undefined') {
+            window.print();
+            return;
+          }
+          const canvas = await window.html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+          const imgData = canvas.toDataURL('image/jpeg', 0.94);
+          if (format === 'jpg') {
+            const a = document.createElement('a');
+            a.href = imgData;
+            a.download = filename + '.jpg';
+            a.click();
+          } else {
+            if (window.jspdf && window.jspdf.jsPDF) {
+              const pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+              const pageW = pdf.internal.pageSize.getWidth() - 16;
+              const imgH = (canvas.height * pageW) / canvas.width;
+              pdf.addImage(imgData, 'JPEG', 8, 8, pageW, Math.min(imgH, 280));
+              pdf.save(filename + '.pdf');
+            } else {
+              window.print();
+            }
+          }
+        } catch (err) {
+          console.error(err);
+          window.print();
+        }
+      }
+
+      function openConfirm(title, msg, onOk) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = msg;
+        confirmCallback = onOk;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+
+      function openEdit(type, id) {
+        const arr = type === 'collection' ? state.collections : (type === 'payment' ? state.payments : state.salaries);
+        const item = arr.find(x => x.id === id);
+        if (!item) return;
+
+        document.getElementById('editType').value = type;
+        document.getElementById('editId').value = id;
+        document.getElementById('editDate').value = item.date;
+        document.getElementById('editAmount').value = item.amount;
+        document.getElementById('editNote').value = item.note || '';
+
+        const monthWrap = document.getElementById('editMonthWrap');
+        const sel = document.getElementById('editEntity');
+        const lbl = document.getElementById('editEntityLabel');
+
+        if (type === 'collection') {
+          monthWrap.style.display = 'none';
+          lbl.textContent = 'Person Name';
+          sel.innerHTML = state.persons.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+          sel.value = item.person;
+        } else if (type === 'payment') {
+          monthWrap.style.display = 'none';
+          lbl.textContent = 'Company Name';
+          sel.innerHTML = state.companies.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+          sel.value = item.company;
+        } else {
+          monthWrap.style.display = 'flex';
+          document.getElementById('editMonth').value = item.salaryMonth || item.date.slice(0, 7);
+          lbl.textContent = 'Salary Member';
+          sel.innerHTML = state.salaryMembers.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+          sel.value = item.member;
+        }
+        document.getElementById('editModal').classList.add('open');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        try {
+          // Initialize Dates
+          const t = todayISO();
+          const m = currentMonthISO();
+          document.getElementById('activeDate').value = t;
+          document.getElementById('colDate').value = t;
+          document.getElementById('payDate').value = t;
+          document.getElementById('salDate').value = t;
+          document.getElementById('salMonth').value = m;
+          document.getElementById('dailyReportDate').value = t;
+          document.getElementById('monthlyReportMonth').value = m;
+          document.getElementById('salFilterFrom').value = m;
+          document.getElementById('salFilterTo').value = m;
+
+          refreshAll();
+
+          // Tab Switching
+          document.querySelectorAll('.tab-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+              document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              const tab = btn.dataset.tab;
+              ['dashboard', 'dailyReport', 'monthlyReport', 'salaryReport', 'settings'].forEach(k => {
+                document.getElementById('tab-' + k).style.display = (k === tab) ? 'block' : 'none';
+              });
+              refreshAll();
+            });
+          });
+
+          // Active Date Sync
+          document.getElementById('activeDate').addEventListener('change', e => {
+            selectedDate = e.target.value || todayISO();
+            document.getElementById('colDate').value = selectedDate;
+            document.getElementById('payDate').value = selectedDate;
+            document.getElementById('salDate').value = selectedDate;
+            document.getElementById('dailyReportDate').value = selectedDate;
+            renderDashboard();
+          });
+
+          // Add Collection
+          document.getElementById('collectionForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('colAmount').value);
+            if (!(amount > 0)) return;
+            state.collections.push({
+              id: uid(),
+              date: document.getElementById('colDate').value,
+              person: document.getElementById('colPerson').value,
+              amount,
+              note: document.getElementById('colNote').value.trim()
+            });
+            saveState();
+            document.getElementById('colAmount').value = '';
+            document.getElementById('colNote').value = '';
+            selectedDate = document.getElementById('colDate').value;
+            document.getElementById('activeDate').value = selectedDate;
+            refreshAll();
+            showToast('Collection added!');
+          });
+
+          // Add Payment
+          document.getElementById('paymentForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('payAmount').value);
+            if (!(amount > 0)) return;
+            state.payments.push({
+              id: uid(),
+              date: document.getElementById('payDate').value,
+              company: document.getElementById('payCompany').value,
+              amount,
+              note: document.getElementById('payNote').value.trim()
+            });
+            saveState();
+            document.getElementById('payAmount').value = '';
+            document.getElementById('payNote').value = '';
+            selectedDate = document.getElementById('payDate').value;
+            document.getElementById('activeDate').value = selectedDate;
+            refreshAll();
+            showToast('Company payment added!');
+          });
+
+          // Add Salary
+          document.getElementById('salaryForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('salAmount').value);
+            if (!(amount > 0)) return;
+            state.salaries.push({
+              id: uid(),
+              date: document.getElementById('salDate').value,
+              salaryMonth: document.getElementById('salMonth').value,
+              member: document.getElementById('salMember').value,
+              amount,
+              note: document.getElementById('salNote').value.trim()
+            });
+            saveState();
+            document.getElementById('salAmount').value = '';
+            document.getElementById('salNote').value = '';
+            selectedDate = document.getElementById('salDate').value;
+            document.getElementById('activeDate').value = selectedDate;
+            refreshAll();
+            showToast('Salary payment added!');
+          });
+
+          // Receipt Buttons
+          document.querySelectorAll('[data-open-receipt]').forEach(btn => {
+            btn.addEventListener('click', () => openReceiptModal(btn.dataset.openReceipt));
+          });
+          document.getElementById('btnCloseReceipt').addEventListener('click', () => document.getElementById('receiptModal').classList.remove('open'));
+          document.getElementById('btnDownloadReceiptJpg').addEventListener('click', () => exportElement('receiptCaptureArea', 'jpg', currentReceiptTitle));
+          document.getElementById('btnDownloadReceiptPdf').addEventListener('click', () => exportElement('receiptCaptureArea', 'pdf', currentReceiptTitle));
+
+          // Reports
+          document.getElementById('dailyReportDate').addEventListener('change', renderDailyReport);
+          document.getElementById('monthlyReportMonth').addEventListener('change', renderMonthlyReport);
+          document.getElementById('btnDailyJpg').addEventListener('click', () => exportElement('dailyReportCapture', 'jpg', `Daily_Report_${document.getElementById('dailyReportDate').value}`));
+          document.getElementById('btnDailyPdf').addEventListener('click', () => exportElement('dailyReportCapture', 'pdf', `Daily_Report_${document.getElementById('dailyReportDate').value}`));
+          document.getElementById('btnMonthlyJpg').addEventListener('click', () => exportElement('monthlyReportCapture', 'jpg', `Monthly_Report_${document.getElementById('monthlyReportMonth').value}`));
+          document.getElementById('btnMonthlyPdf').addEventListener('click', () => exportElement('monthlyReportCapture', 'pdf', `Monthly_Report_${document.getElementById('monthlyReportMonth').value}`));
+
+          // Salary Report Filters
+          ['salFilterMember', 'salFilterFrom', 'salFilterTo'].forEach(id => {
+            document.getElementById(id).addEventListener('change', renderSalaryReport);
+          });
+          document.querySelectorAll('[data-sal-range]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const months = Number(btn.dataset.salRange);
+              const now = new Date();
+              const toStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+              const fromDate = new Date(now.getFullYear(), now.getMonth() - (months - 1), 1);
+              const fromStr = `${fromDate.getFullYear()}-${String(fromDate.getMonth() + 1).padStart(2, '0')}`;
+              document.getElementById('salFilterFrom').value = fromStr;
+              document.getElementById('salFilterTo').value = toStr;
+              renderSalaryReport();
+            });
+          });
+          document.getElementById('btnSalaryJpg').addEventListener('click', () => exportElement('salaryReportCapture', 'jpg', 'Salary_Report'));
+          document.getElementById('btnSalaryPdf').addEventListener('click', () => exportElement('salaryReportCapture', 'pdf', 'Salary_Report'));
+
+          // Delegated Edit/Delete & Settings Remove
+          document.addEventListener('click', e => {
+            const actionBtn = e.target.closest('[data-action]');
+            if (actionBtn) {
+              const { action, type, id } = actionBtn.dataset;
+              if (action === 'edit') openEdit(type, id);
+              if (action === 'delete') {
+                openConfirm('Delete Entry?', 'This entry will be permanently removed and balances recalculated.', () => {
+                  if (type === 'collection') state.collections = state.collections.filter(x => x.id !== id);
+                  if (type === 'payment') state.payments = state.payments.filter(x => x.id !== id);
+                  if (type === 'salary') state.salaries = state.salaries.filter(x => x.id !== id);
+                  saveState();
+                  refreshAll();
+                  showToast('Entry deleted');
+                });
+              }
+              return;
+            }
+            const rmBtn = e.target.closest('[data-remove-list]');
+            if (rmBtn) {
+              const key = rmBtn.dataset.removeList;
+              const idx = Number(rmBtn.dataset.removeIdx);
+              if (state[key].length <= 1) {
+                showToast('Keep at least 1 item');
+                return;
+              }
+              state[key].splice(idx, 1);
+              saveState();
+              refreshAll();
+              showToast('Removed');
+            }
+          });
+
+          // Edit Form Save
+          document.getElementById('btnCloseEdit').addEventListener('click', () => document.getElementById('editModal').classList.remove('open'));
+          document.getElementById('editForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const type = document.getElementById('editType').value;
+            const id = document.getElementById('editId').value;
+            const arr = type === 'collection' ? state.collections : (type === 'payment' ? state.payments : state.salaries);
+            const item = arr.find(x => x.id === id);
+            if (!item) return;
+            item.date = document.getElementById('editDate').value;
+            item.amount = parseFloat(document.getElementById('editAmount').value);
+            item.note = document.getElementById('editNote').value.trim();
+            if (type === 'collection') item.person = document.getElementById('editEntity').value;
+            if (type === 'payment') item.company = document.getElementById('editEntity').value;
+            if (type === 'salary') {
+              item.member = document.getElementById('editEntity').value;
+              item.salaryMonth = document.getElementById('editMonth').value;
+            }
+            saveState();
+            document.getElementById('editModal').classList.remove('open');
+            refreshAll();
+            showToast('Entry updated!');
+          });
+
+          // Confirm Modal
+          document.getElementById('btnCancelConfirm').addEventListener('click', () => {
+            document.getElementById('confirmModal').classList.remove('open');
+            confirmCallback = null;
+          });
+          document.getElementById('btnOkConfirm').addEventListener('click', () => {
+            document.getElementById('confirmModal').classList.remove('open');
+            if (typeof confirmCallback === 'function') confirmCallback();
+            confirmCallback = null;
+          });
+
+          // Settings: Profile
+          document.getElementById('btnSaveProfile').addEventListener('click', () => {
+            const n = document.getElementById('setBusinessName').value.trim();
+            const m = document.getElementById('setBusinessMobile').value.trim();
+            if (n) state.businessName = n;
+            if (m) state.businessMobile = m;
+            saveState();
+            refreshAll();
+            showToast('Business profile saved!');
+          });
+
+          // Settings: Add Persons / Companies / Salary Members
+          document.getElementById('btnAddPerson').addEventListener('click', () => {
+            const v = document.getElementById('newPersonName').value.trim();
+            if (!v || state.persons.includes(v)) return;
+            state.persons.push(v);
+            document.getElementById('newPersonName').value = '';
+            saveState(); refreshAll(); showToast('Person added!');
+          });
+          document.getElementById('btnAddCompany').addEventListener('click', () => {
+            const v = document.getElementById('newCompanyName').value.trim();
+            if (!v || state.companies.includes(v)) return;
+            state.companies.push(v);
+            document.getElementById('newCompanyName').value = '';
+            saveState(); refreshAll(); showToast('Company added!');
+          });
+          document.getElementById('btnAddSalaryMember').addEventListener('click', () => {
+            const v = document.getElementById('newSalaryMemberName').value.trim();
+            if (!v || state.salaryMembers.includes(v)) return;
+            state.salaryMembers.push(v);
+            document.getElementById('newSalaryMemberName').value = '';
+            saveState(); refreshAll(); showToast('Salary member added!');
+          });
+
+          // Settings: Watermark Upload (compressed)
+          document.getElementById('watermarkInput').addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+              const img = new Image();
+              img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const max = 420;
+                const scale = Math.min(max / img.width, max / img.height, 1);
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                state.watermarkImage = canvas.toDataURL('image/jpeg', 0.72);
+                saveState();
+                applyBranding();
+                showToast('Watermark saved!');
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+          document.getElementById('btnRemoveWatermark').addEventListener('click', () => {
+            state.watermarkImage = '';
+            saveState();
+            applyBranding();
+            showToast('Custom watermark removed');
+          });
+
+          // Backup / Restore / Reset
+          document.getElementById('btnExportJson').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Basma_Plastic_Backup_${todayISO()}.json`;
+            a.click();
+          });
+          document.getElementById('importJsonInput').addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+              try {
+                state = normalizeState(JSON.parse(ev.target.result));
+                saveState();
+                refreshAll();
+                showToast('Backup restored!');
+              } catch (err) {
+                showToast('Invalid JSON file');
+              }
+            };
+            reader.readAsText(file);
+          });
+          document.getElementById('btnOpenReset').addEventListener('click', () => {
+            openConfirm('Reset All Data?', 'All entries and settings will be reset to defaults.', () => {
+              localStorage.removeItem(STORAGE_KEY);
+              state = defaultState();
+              saveState();
+              refreshAll();
+              showToast('All data reset');
+            });
+          });
+        } catch (err) {
+          console.error('Initialization error:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
